@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Car Purchase Planner">
+  <rect width="64" height="64" rx="14" fill="#18324A"/>
+  <path d="M8 47V41Q8 37.5 11.5 36.8L17 35.6L23.5 28Q25.5 25.6 29 25.6H38.5Q42 25.6 44 28L50 35.6L53 36.6Q56 37.6 56 41V47Q56 49 54 49H10Q8 49 8 47Z" fill="#FFFFFF"/>
+  <path d="M21.5 35L26 29.4Q26.8 28.4 28.2 28.4H32.6V35Z" fill="#18324A"/>
+  <path d="M35 28.4H39.2Q40.6 28.4 41.4 29.4L46 35H35Z" fill="#18324A"/>
+  <circle cx="20" cy="49" r="6" fill="#18324A"/>
+  <circle cx="20" cy="49" r="3.4" fill="#FFFFFF"/>
+  <circle cx="44" cy="49" r="6" fill="#18324A"/>
+  <circle cx="44" cy="49" r="3.4" fill="#FFFFFF"/>
+  <circle cx="48.5" cy="15.5" r="9.5" fill="#2E8B57" stroke="#18324A" stroke-width="3"/>
+  <path d="M44.2 15.8L47.3 18.9L53 12.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

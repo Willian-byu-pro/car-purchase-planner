@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Car Purchase Planner | Finance now or save first?</title>
+    <meta
+      name="description"
+      content="Compare financing a car in Brazil with saving to buy it later, using FIPE average prices and Central Bank vehicle-loan rates."
+    />
+    <meta name="author" content="Willian Ramos" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/hero.css" />
+    <link rel="stylesheet" href="./css/animations.css" />
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="car-hatch" viewBox="0 0 240 100">
+        <ellipse
+          cx="120"
+          cy="93"
+          rx="104"
+          ry="4"
+          fill="#18324a"
+          opacity="0.14"
+        />
+        <path
+          d="M12 70V55Q12 47 21 45L43 26Q49 20 60 20H128Q142 20 152 28L176 46L214 52Q229 55 230 65V70Q230 76 223 76H19Q12 76 12 70Z"
+          fill="currentColor"
+        />
+        <path
+          d="M36 44L51 28Q53 25 58 25H128Q139 25 147 30L169 45Z"
+          fill="#eef5fa"
+        />
+        <rect x="100" y="25" width="6" height="20" fill="currentColor" />
+        <rect
+          x="112"
+          y="52"
+          width="12"
+          height="3"
+          rx="1.5"
+          fill="#ffffff"
+          opacity="0.55"
+        />
+        <rect
+          x="217"
+          y="56"
+          width="11"
+          height="5"
+          rx="2.5"
+          fill="#ffffff"
+          opacity="0.9"
+        />
+        <rect
+          x="12"
+          y="52"
+          width="5"
+          height="9"
+          rx="2"
+          fill="#ffffff"
+          opacity="0.5"
+        />
+        <circle cx="58" cy="76" r="17" fill="#10202f" />
+        <circle cx="58" cy="76" r="8" fill="#dceaf4" />
+        <circle cx="58" cy="76" r="3" fill="#10202f" />
+        <circle cx="184" cy="76" r="17" fill="#10202f" />
+        <circle cx="184" cy="76" r="8" fill="#dceaf4" />
+        <circle cx="184" cy="76" r="3" fill="#10202f" />
+      </symbol>
+      <symbol id="car-sedan" viewBox="0 0 240 100">
+        <ellipse
+          cx="120"
+          cy="93"
+          rx="104"
+          ry="4"
+          fill="#18324a"
+          opacity="0.14"
+        />
+        <path
+          d="M10 70V57Q10 50 18 48L46 44L70 26Q76 21 87 21H132Q145 21 154 28L178 46L216 52Q230 55 231 65V70Q231 76 224 76H17Q10 76 10 70Z"
+          fill="currentColor"
+        />
+        <path
+          d="M58 44L74 30Q78 26 85 26H132Q141 26 148 31L170 45Z"
+          fill="#eef5fa"
+        />
+        <rect x="110" y="26" width="6" height="19" fill="currentColor" />
+        <rect
+          x="122"
+          y="53"
+          width="12"
+          height="3"
+          rx="1.5"
+          fill="#ffffff"
+          opacity="0.55"
+        />
+        <rect
+          x="218"
+          y="56"
+          width="11"
+          height="5"
+          rx="2.5"
+          fill="#ffffff"
+          opacity="0.9"
+        />
+        <rect
+          x="10"
+          y="53"
+          width="5"
+          height="8"
+          rx="2"
+          fill="#ffffff"
+          opacity="0.5"
+        />
+        <circle cx="56" cy="76" r="17" fill="#10202f" />
+        <circle cx="56" cy="76" r="8" fill="#dceaf4" />
+        <circle cx="56" cy="76" r="3" fill="#10202f" />
+        <circle cx="186" cy="76" r="17" fill="#10202f" />
+        <circle cx="186" cy="76" r="8" fill="#dceaf4" />
+        <circle cx="186" cy="76" r="3" fill="#10202f" />
+      </symbol>
+      <symbol id="car-suv" viewBox="0 0 240 100">
+        <ellipse
+          cx="120"
+          cy="95"
+          rx="106"
+          ry="4"
+          fill="#18324a"
+          opacity="0.14"
+        />
+        <rect
+          x="46"
+          y="9"
+          width="84"
+          height="3"
+          rx="1.5"
+          fill="#10202f"
+          opacity="0.8"
+        />
+        <path
+          d="M10 68V42L21 21Q24 14 35 14H134Q148 14 157 23L178 42L216 48Q231 51 232 62V68Q232 76 224 76H18Q10 76 10 68Z"
+          fill="currentColor"
+        />
+        <path
+          d="M24 40L32 23Q34 19 40 19H134Q144 19 151 25L170 41Z"
+          fill="#eef5fa"
+        />
+        <rect x="72" y="19" width="6" height="22" fill="currentColor" />
+        <rect x="116" y="19" width="6" height="22" fill="currentColor" />
+        <rect
+          x="128"
+          y="50"
+          width="12"
+          height="3"
+          rx="1.5"
+          fill="#ffffff"
+          opacity="0.55"
+        />
+        <rect
+          x="219"
+          y="52"
+          width="11"
+          height="6"
+          rx="3"
+          fill="#ffffff"
+          opacity="0.9"
+        />
+        <rect
+          x="10"
+          y="44"
+          width="5"
+          height="11"
+          rx="2"
+          fill="#ffffff"
+          opacity="0.5"
+        />
+        <circle cx="58" cy="76" r="19" fill="#10202f" />
+        <circle cx="58" cy="76" r="9" fill="#dceaf4" />
+        <circle cx="58" cy="76" r="3.5" fill="#10202f" />
+        <circle cx="186" cy="76" r="19" fill="#10202f" />
+        <circle cx="186" cy="76" r="9" fill="#dceaf4" />
+        <circle cx="186" cy="76" r="3.5" fill="#10202f" />
+      </symbol>
+      <symbol id="car-pickup" viewBox="0 0 240 100">
+        <ellipse
+          cx="120"
+          cy="95"
+          rx="108"
+          ry="4"
+          fill="#18324a"
+          opacity="0.14"
+        />
+        <path
+          d="M8 68V48Q8 45 11 45H92L96 22Q97 16 106 16H150Q163 16 171 24L190 42L220 47Q233 50 234 61V68Q234 76 226 76H16Q8 76 8 68Z"
+          fill="currentColor"
+        />
+        <path
+          d="M102 41L104 25Q105 21 110 21H150Q159 21 165 26L182 41Z"
+          fill="#eef5fa"
+        />
+        <rect x="136" y="21" width="6" height="20" fill="currentColor" />
+        <path
+          d="M14 53H88"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="1.5"
+          opacity="0.35"
+        />
+        <rect
+          x="148"
+          y="50"
+          width="12"
+          height="3"
+          rx="1.5"
+          fill="#ffffff"
+          opacity="0.55"
+        />
+        <rect
+          x="221"
+          y="51"
+          width="11"
+          height="6"
+          rx="3"
+          fill="#ffffff"
+          opacity="0.9"
+        />
+        <rect
+          x="8"
+          y="49"
+          width="5"
+          height="10"
+          rx="2"
+          fill="#ffffff"
+          opacity="0.5"
+        />
+        <circle cx="52" cy="76" r="19" fill="#10202f" />
+        <circle cx="52" cy="76" r="9" fill="#dceaf4" />
+        <circle cx="52" cy="76" r="3.5" fill="#10202f" />
+        <circle cx="190" cy="76" r="19" fill="#10202f" />
+        <circle cx="190" cy="76" r="9" fill="#dceaf4" />
+        <circle cx="190" cy="76" r="3.5" fill="#10202f" />
+      </symbol>
+
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path
+          d="M5 12h14M13 6l6 6-6 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path
+          d="M5 12.5l4.5 4.5L19 7.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-prev" viewBox="0 0 24 24">
+        <path
+          d="M15 6l-6 6 6 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-next" viewBox="0 0 24 24">
+        <path
+          d="M9 6l6 6-6 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24">
+        <path
+          d="M9 6v12M15 6v12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path
+          d="M8 5.5v13l11-6.5z"
+          fill="currentColor"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-car" viewBox="0 0 24 24">
+        <path
+          d="M4 15l1.6-4.6A2 2 0 0 1 7.5 9h9a2 2 0 0 1 1.9 1.4L20 15v3.5H4zM7 18.5V20M17 18.5V20M7.5 15.5h.01M16.5 15.5h.01"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-sliders" viewBox="0 0 24 24">
+        <path
+          d="M4 7h9M19 7h1M4 17h3M13 17h7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="16"
+          cy="7"
+          r="2.6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <circle
+          cx="10"
+          cy="17"
+          r="2.6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+      </symbol>
+      <symbol id="icon-scale" viewBox="0 0 24 24">
+        <path
+          d="M12 4v16M6 8h12M9 20h6M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+
+    <header class="site-header" id="top">
+      <div class="container header-bar">
+        <a class="logo" href="#top" aria-label="Car Purchase Planner home">
+          <img src="./favicon.svg" alt="" width="44" height="44" />
+          <span class="logo-word">
+            <span class="logo-name">Car Purchase</span>
+            <span class="logo-tag">Planner</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#cars">Popular cars</a>
+          <a href="#how">How it works</a>
+          <a href="#rates">Bank rates</a>
+          <a href="#planner">Simulator</a>
+        </nav>
+        <a class="button button-navy" href="#planner">Start planning</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">
+              <span class="hero-kicker">Car Purchase Planner</span>
+              Finance now<br />or <em>save first?</em>
+            </h1>
+            <p class="hero-lead">
+              Pick a car, test a down payment and a term, and see the
+              installment, the total interest and how long it would take to buy
+              it in cash.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-mint" href="#planner">
+                Simulate my car
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-arrow" />
+                </svg>
+              </a>
+              <a class="button button-ghost" href="#rates">See bank rates</a>
+            </div>
+            <ul class="hero-trust">
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" />
+                </svg>
+                Free to use
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" />
+                </svg>
+                No sign-up
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" />
+                </svg>
+                Saved only in your browser
+              </li>
+            </ul>
+          </div>
+
+          <article
+            class="example-card"
+            id="example-card"
+            aria-labelledby="example-title"
+          >
+            <div class="example-top">
+              <span class="tag">Live example</span>
+              <div class="example-controls">
+                <span class="example-counter" id="example-counter"
+                  >01 / 10</span
+                >
+                <button
+                  type="button"
+                  class="icon-button"
+                  id="example-pause"
+                  aria-pressed="false"
+                  aria-label="Pause animations"
+                >
+                  <svg class="icon icon-pause" aria-hidden="true">
+                    <use href="#icon-pause" />
+                  </svg>
+                  <svg class="icon icon-play" aria-hidden="true">
+                    <use href="#icon-play" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="icon-button"
+                  id="example-prev"
+                  aria-label="Previous car"
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-prev" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="icon-button"
+                  id="example-next"
+                  aria-label="Next car"
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-next" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="example-main">
+              <div class="car-art example-art" id="example-art">
+                <svg class="car-illustration" aria-hidden="true">
+                  <use href="#car-hatch" />
+                </svg>
+              </div>
+              <div class="example-info">
+                <h2 id="example-title">Fiat Argo</h2>
+                <p class="example-trim" id="example-trim">Argo 1.0 6V Flex</p>
+                <p class="example-label">FIPE average</p>
+                <p class="example-price" id="example-price">-</p>
+                <a
+                  class="photo-credit"
+                  id="example-credit"
+                  href="https://en.wikipedia.org/"
+                  target="_blank"
+                  rel="noopener"
+                  hidden
+                  >Photo: Wikipedia</a
+                >
+              </div>
+            </div>
+            <div class="example-progress" aria-hidden="true">
+              <span id="example-progress"></span>
+            </div>
+
+            <ul class="chips">
+              <li id="example-down">20% down</li>
+              <li id="example-term">48 months</li>
+              <li class="chip-rate">
+                <span id="example-rate">-</span>
+                <span class="chip-bank" id="example-bank"></span>
+              </li>
+            </ul>
+
+            <dl class="example-results">
+              <div>
+                <dt>Monthly installment</dt>
+                <dd id="example-installment">-</dd>
+              </div>
+              <div>
+                <dt>Total interest</dt>
+                <dd id="example-interest">-</dd>
+              </div>
+            </dl>
+
+            <div
+              class="split-bar"
+              id="example-bar"
+              role="img"
+              aria-label="Total you pay"
+            >
+              <span class="segment segment-down" id="example-seg-down"></span>
+              <span
+                class="segment segment-financed"
+                id="example-seg-financed"
+              ></span>
+              <span
+                class="segment segment-interest"
+                id="example-seg-interest"
+              ></span>
+            </div>
+            <ul class="split-legend">
+              <li>
+                <span class="swatch segment-down" aria-hidden="true"></span>Down
+                payment <strong id="example-down-value">-</strong>
+              </li>
+              <li>
+                <span class="swatch segment-financed" aria-hidden="true"></span
+                >Financed <strong id="example-financed-value">-</strong>
+              </li>
+              <li>
+                <span class="swatch segment-interest" aria-hidden="true"></span
+                >Interest <strong id="example-interest-value">-</strong>
+              </li>
+            </ul>
+
+            <p class="example-save" id="example-save"></p>
+            <p class="example-note" id="example-note">
+              Estimate from the FIPE table. A real offer depends on the bank and
+              on your credit profile.
+            </p>
+            <a
+              class="button button-navy example-use"
+              id="example-use"
+              href="#simulator"
+              >Use this car in the simulator</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <section id="cars" class="band" aria-labelledby="cars-title">
+        <div class="container band-head">
+          <div>
+            <p class="eyebrow">Popular in Brazil</p>
+            <h2 id="cars-title">Start from a real price</h2>
+            <p class="lead">
+              Pick a car to load it into the example above. Every price comes
+              from the FIPE table.
+            </p>
+          </div>
+          <a class="arrow-link" href="#planner">
+            Browse all brands
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-arrow" />
+            </svg>
+          </a>
+        </div>
+        <div class="marquee">
+          <ul class="marquee-track" id="car-track"></ul>
+        </div>
+      </section>
+
+      <section id="how" class="band band-light" aria-labelledby="how-title">
+        <div class="container">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title" class="band-title">
+            Three steps to the full cost
+          </h2>
+
+          <ol class="steps">
+            <li class="step">
+              <div class="step-top">
+                <span class="step-number" aria-hidden="true">1</span>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-car" />
+                </svg>
+              </div>
+              <h3>Pick the car</h3>
+              <p>
+                Choose brand, model and year. The planner fetches the average
+                FIPE price for that exact version.
+              </p>
+              <span class="step-source">Parallelum FIPE API</span>
+            </li>
+            <li class="step">
+              <div class="step-top">
+                <span class="step-number" aria-hidden="true">2</span>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-sliders" />
+                </svg>
+              </div>
+              <h3>Set the deal</h3>
+              <p>
+                Enter a down payment and a term. Type your own rate or take one
+                from the banks that report to the Central Bank.
+              </p>
+              <span class="step-source">Central Bank of Brazil API</span>
+            </li>
+            <li class="step">
+              <div class="step-top">
+                <span class="step-number" aria-hidden="true">3</span>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-scale" />
+                </svg>
+              </div>
+              <h3>Compare both paths</h3>
+              <p>
+                See the installment, the total interest and how many months of
+                saving would buy the same car in cash.
+              </p>
+              <span class="step-source step-source-green"
+                >Saved in your browser</span
+              >
+            </li>
+          </ol>
+
+          <dl class="stats">
+            <div>
+              <dt>Car brands in the FIPE table</dt>
+              <dd id="stat-brands">-</dd>
+            </div>
+            <div>
+              <dt>Banks with public vehicle-loan rates</dt>
+              <dd id="stat-banks">-</dd>
+            </div>
+            <div>
+              <dt>Lowest and highest monthly rate</dt>
+              <dd id="stat-rates">-</dd>
+            </div>
+            <div>
+              <dt>FIPE reference month</dt>
+              <dd id="stat-month">-</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="rates" class="band band-navy" aria-labelledby="rates-title">
+        <div class="container band-head">
+          <div>
+            <h2 id="rates-title">Rates the banks reported</h2>
+            <p class="lead" id="rates-period">
+              Prefixed vehicle loans for individuals. Pick a bank to use its
+              rate in the example.
+            </p>
+          </div>
+          <a class="arrow-link" href="#banks">
+            See all banks
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-arrow" />
+            </svg>
+          </a>
+        </div>
+        <div class="marquee marquee-reverse">
+          <ul class="marquee-track" id="rate-track"></ul>
+        </div>
+        <div class="container">
+          <p class="rates-status">
+            <span id="rates-status" role="status"></span>
+            <a href="#example-card">Back to the example</a>
+          </p>
+        </div>
+      </section>
+
+      <section id="planner" class="band" aria-labelledby="planner-title">
+        <div class="container">
+          <p class="eyebrow">Your turn</p>
+          <h2 id="planner-title" class="band-title">Run your own numbers</h2>
+          <p class="lead">
+            Find the exact car you want, set the deal and compare both paths.
+          </p>
+        </div>
+
+        <div class="container planner">
+          <section id="vehicle" class="card">
+            <h2>Find your next car</h2>
+            <form id="vehicle-form">
+              <div class="field">
+                <label for="brand">Brand</label>
+                <select id="brand" name="brand" required>
+                  <option value="">Loading brands...</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="model">Model</label>
+                <select id="model" name="model" required disabled>
+                  <option value="">Select a brand first</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="year">Year</label>
+                <select id="year" name="year" required disabled>
+                  <option value="">Select a model first</option>
+                </select>
+              </div>
+              <button type="submit">Search FIPE price</button>
+            </form>
+
+            <article id="vehicle-card" class="vehicle-card">
+              <h3 class="vehicle-name"></h3>
+              <p class="vehicle-price"></p>
+              <p class="vehicle-meta"></p>
+            </article>
+          </section>
+
+          <section id="simulator" class="card">
+            <h2>Financing simulator</h2>
+            <form id="simulator-form">
+              <div class="field">
+                <label for="price">Car price (R$)</label>
+                <input
+                  id="price"
+                  name="price"
+                  type="number"
+                  min="1000"
+                  step="0.01"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="down-payment">Down payment (R$)</label>
+                <input
+                  id="down-payment"
+                  name="down-payment"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="rate">Interest rate (% per month)</label>
+                <input
+                  id="rate"
+                  name="rate"
+                  type="number"
+                  min="0"
+                  max="10"
+                  step="0.01"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="months">Term (months)</label>
+                <input
+                  id="months"
+                  name="months"
+                  type="number"
+                  min="1"
+                  max="120"
+                  step="1"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="saving">Monthly saving (R$, optional)</label>
+                <input
+                  id="saving"
+                  name="saving"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                />
+                <small
+                  >Leave empty to compare with the installment value.</small
+                >
+              </div>
+              <button type="submit">Calculate</button>
+            </form>
+
+            <div id="results" class="result" aria-live="polite">
+              <h3>Your financing</h3>
+              <dl class="breakdown">
+                <div>
+                  <dt>Monthly installment</dt>
+                  <dd id="installment">-</dd>
+                </div>
+                <div>
+                  <dt>Financed amount</dt>
+                  <dd id="financed-amount">-</dd>
+                </div>
+                <div>
+                  <dt>Total paid in installments</dt>
+                  <dd id="total-paid">-</dd>
+                </div>
+                <div>
+                  <dt>Total interest</dt>
+                  <dd id="total-interest">-</dd>
+                </div>
+                <div>
+                  <dt>Final price (down payment + installments)</dt>
+                  <dd id="final-price">-</dd>
+                </div>
+              </dl>
+
+              <div class="bars">
+                <p>
+                  <span class="bar-label">Car price</span>
+                  <span id="bar-price" class="bar price"></span>
+                </p>
+                <p>
+                  <span class="bar-label">Total you pay</span>
+                  <span id="bar-total" class="bar total"></span>
+                </p>
+              </div>
+
+              <h3>Save instead?</h3>
+              <p id="comparison">-</p>
+              <p class="note">
+                These numbers are estimates. The real offer depends on your bank
+                and credit profile.
+              </p>
+              <button type="button" id="save-simulation">
+                Save simulation
+              </button>
+            </div>
+          </section>
+
+          <section id="banks" class="card">
+            <h2>Bank vehicle-financing rates</h2>
+            <p class="note">
+              Average rates reported to the Central Bank of Brazil (prefixed
+              vehicle loans, individuals). Click
+              <strong>Use</strong> to send a bank's monthly rate to the
+              simulator.
+            </p>
+            <div class="toolbar">
+              <div class="field">
+                <label for="bank-search">Search bank</label>
+                <input
+                  id="bank-search"
+                  type="search"
+                  placeholder="Bank name"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="field">
+                <label for="bank-sort">Sort</label>
+                <select id="bank-sort">
+                  <option value="lowest">Lowest rate first</option>
+                  <option value="highest">Highest rate first</option>
+                </select>
+              </div>
+            </div>
+            <p id="bank-status" class="status" aria-live="polite"></p>
+            <ul id="bank-list" class="bank-list"></ul>
+          </section>
+
+          <section id="simulations" class="card">
+            <h2>Saved simulations</h2>
+            <p id="no-simulations" class="note">
+              No simulations saved yet. Calculate one and click "Save
+              simulation".
+            </p>
+            <ul id="simulation-list" class="simulation-list"></ul>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="messages" class="messages" role="status" aria-live="polite"></div>
+
+    <footer class="site-footer">
+      <div class="container footer-bar">
+        <div class="logo logo-reversed">
+          <img
+            src="./images/logo-mark-reversed.svg"
+            alt=""
+            width="40"
+            height="40"
+          />
+          <span class="logo-word">
+            <span class="logo-name">Car Purchase</span>
+            <span class="logo-tag">Planner</span>
+          </span>
+        </div>
+        <div class="footer-text">
+          <p>
+            Prices: FIPE table through the Parallelum API. Rates: Central Bank
+            of Brazil. Estimates only.
+          </p>
+          <p>
+            Car photos:
+            <a href="https://en.wikipedia.org/" target="_blank" rel="noopener"
+              >Wikipedia</a
+            >
+            and Wikimedia Commons, under their free licenses.
+          </p>
+          <p>WDD 330 final project by Willian Ramos.</p>
+        </div>
+      </div>
+    </footer>
+
+    <template id="car-card">
+      <li class="car-card">
+        <button type="button" class="car-button">
+          <span class="car-art">
+            <svg class="car-illustration" aria-hidden="true">
+              <use href="#car-hatch" />
+            </svg>
+          </span>
+          <span class="car-brand"></span>
+          <span class="car-name"></span>
+          <span class="car-meta"></span>
+          <span class="car-foot">
+            <span class="car-price"></span>
+            <span class="car-cta">Simulate</span>
+          </span>
+        </button>
+      </li>
+    </template>
+
+    <template id="rate-pill">
+      <li class="rate-item">
+        <button type="button" class="rate-pill">
+          <span class="rate-bank"></span>
+          <span class="rate-value"><strong></strong> per month</span>
+        </button>
+      </li>
+    </template>
+
+    <template id="bank-card">
+      <li class="bank">
+        <span class="bank-name"></span>
+        <span class="bank-monthly"></span>
+        <span class="bank-yearly"></span>
+        <button type="button" class="use-rate">Use</button>
+      </li>
+    </template>
+
+    <template id="simulation-card">
+      <li class="simulation">
+        <h3 class="sim-title"></h3>
+        <p class="sim-summary"></p>
+        <button type="button" class="delete-sim">Delete</button>
+      </li>
+    </template>
+  </body>
+</html>
