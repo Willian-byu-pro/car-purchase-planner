@@ -34,8 +34,11 @@ export default class FipeService {
    * @param {string} brandId
    * @returns {Promise<Array<{ codigo: number, nome: string }>>}
    */
-  getModels(brandId) {
-    return Promise.resolve([]);
+  async getModels(brandId) {
+    const data = await this.fetchJson(
+      `${this.baseUrl}/marcas/${brandId}/modelos`,
+    );
+    return data.modelos;
   }
 
   /**
@@ -45,7 +48,9 @@ export default class FipeService {
    * @returns {Promise<Array<{ codigo: string, nome: string }>>}
    */
   getYears(brandId, modelId) {
-    return Promise.resolve([]);
+    return this.fetchJson(
+      `${this.baseUrl}/marcas/${brandId}/modelos/${modelId}/anos`,
+    );
   }
 
   getPrice(brandId, modelId, yearId) {

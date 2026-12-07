@@ -13,5 +13,11 @@ export default class MessageView {
    * @param {string} text
    * @param {"info" | "success" | "error"} type
    */
-  show(text, type) {}
+    show(text, type) {
+    this.box.textContent = text;
+    this.box.dataset.type = type;
+    this.box.classList.add("visible");
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.box.classList.remove("visible"), 4000);
+  }
 }
