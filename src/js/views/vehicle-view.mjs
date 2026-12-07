@@ -27,7 +27,18 @@ export default class VehicleView {
    * @param {Array<{ codigo: string | number, nome: string }>} items
    * @param {string} placeholder
    */
-  fillSelect(select, items, placeholder) {}
+    
+  /** slect any options to show in screen to users */
+  fillSelect(select, items, placeholder) {
+    select.innerHTML = `<option value="">${placeholder}</option>`;
+    items.forEach((item) => {
+      const option = document.createElement("option");
+      option.value = item.codigo;
+      option.textContent = item.nome;
+      select.appendChild(option);
+    });
+    select.disabled = false;
+  }
 
   /**
    * Leaves only the placeholder and disables the select (used when the brand or model changes).
@@ -35,14 +46,22 @@ export default class VehicleView {
    * @param {HTMLSelectElement} select
    * @param {string} placeholder
    */
-  resetSelect(select, placeholder) {}
+  /** resets the select element with a placeholder and disables it */
+  resetSelect(select, placeholder) {
+    select.innerHTML = `<option value="">${placeholder}</option>`;
+    select.disabled = true;
+  }
 
   /**
    * TODO: select.classList.toggle("loading", isLoading); select.disabled = isLoading;
    * @param {HTMLSelectElement} select
    * @param {boolean} isLoading
    */
-  setLoading(select, isLoading) {}
+  /** sets the loading state of the select element */
+  setLoading(select, isLoading) {
+    select.classList.toggle("loading", isLoading);
+    select.disabled = isLoading;
+  }
 
   /**
    * Fills #vehicle-card and reveals it (the "visible" class triggers the fade-up animation).
@@ -52,5 +71,13 @@ export default class VehicleView {
    *       this.card.classList.add("visible");
    * @param {object} details FIPE price details
    */
-  renderVehicle(details) {}
+  /** renders the vehicle details in the UI */
+  renderVehicle(details) {
+    this.card.querySelector(".vehicle-name").textContent =
+      `${details.Marca} ${details.Modelo} ${details.AnoModelo}`;
+    this.card.querySelector(".vehicle-price").textContent = details.Valor;
+    this.card.querySelector(".vehicle-meta").textContent =
+      `${details.Combustivel} · FIPE ${details.CodigoFipe} · ${details.MesReferencia}`;
+    this.card.classList.add("visible");
+  }
 }
