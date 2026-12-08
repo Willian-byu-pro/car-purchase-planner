@@ -23,5 +23,25 @@ export default class SimulationsView {
    * @param {Array<object>} simulations result of SimulationStore.getAll()
    * @param {(id: number) => void} onDelete callback run when the user clicks "Delete"
    */
-  render(simulations, onDelete) {}
+  render(simulations, onDelete) {
+    this.list.innerHTML = "";
+    this.emptyMessage.hidden = simulations.length > 0;
+    simulations.forEach((simulation) => {
+      const clone = this.template.content.cloneNode(true);
+      const item = clone.querySelector("li");
+      const numbers = simulation.breakdown;
+      item.dataset.id = simulation.id;
+
+      let title = "Custom price";
+      if (simulation.vehicle) {
+        title = `${simulation.vehicle.Marca} ${simulation.vehicle.Modelo} ${simulation.vehicle.AnoModelo}`;
+      }
+      clone.querySelector(".sim-title").textContent = title;
+      clone.querySelector(".sim-summary").textContent = `${numbers.months}x ${formatBRL(numbers.installment)} at ${numbers.monthlyRate}% a month · total ${formatBRL(numbers.finalPrice)}`;
+
+      clone.querySelector(".delete-sim").addEventListener("click", () => onDelete(Number(item.dataset.id)));
+      this.list.appendChild(clone);
+    });
+  }
+
 }

@@ -15,12 +15,28 @@ export default class SimulationStore {
   
    * @param {object} simulation
    */
-  save(simulation) {}
+  
+
+  getAll() {
+    return JSON.parse(localStorage.getItem(this.key)) || [];
+  }
+
+  save(simulation) {
+    const list = this.getAll();
+    simulation.id = Date.now();
+    list.push(simulation);
+    localStorage.setItem(this.key, JSON.stringify(list));
+  }
+
+
 
   /**
    * TODO: const list = this.getAll().filter((item) => item.id !== id);
    *       localStorage.setItem(this.key, JSON.stringify(list));
    * @param {number} id
    */
-  remove(id) {}
+  remove(id) {
+    const list = this.getAll().filter((item) => item.id !== id);
+    localStorage.setItem(this.key, JSON.stringify(list));
+  }
 }
