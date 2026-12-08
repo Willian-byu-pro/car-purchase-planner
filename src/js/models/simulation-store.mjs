@@ -4,7 +4,7 @@ export default class SimulationStore {
   }
 
   /**
-   * TODO: return JSON.parse(localStorage.getItem(this.key)) || [];
+   
    * @returns {Array<object>}
    */
   getAll() {
@@ -12,8 +12,7 @@ export default class SimulationStore {
   }
 
   /**
-   * TODO: const list = this.getAll(); simulation.id = Date.now(); list.push(simulation);
-   *       localStorage.setItem(this.key, JSON.stringify(list));
+  
    * @param {object} simulation
    */
   save(simulation) {}
