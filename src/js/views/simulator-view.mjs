@@ -1,4 +1,4 @@
-import { qs } from "../utils/helpers.mjs";
+import { qs, formatBRL } from "../utils/helpers.mjs";
 
 export default class SimulatorView {
   constructor() {
@@ -37,7 +37,13 @@ export default class SimulatorView {
    * @returns {boolean}
    */
   validate() {
-    return false;
+    const values = this.getValues();
+    if (values.downPayment >= values.price) {
+      this.downPaymentInput.setCustomValidity("Down payment must be lower than the car price.");
+    } else {
+      this.downPaymentInput.setCustomValidity("");
+    }
+    return this.form.reportValidity();
   }
 
   /**
@@ -50,5 +56,23 @@ export default class SimulatorView {
    * @param {object} breakdown result of buildBreakdown()
    * @param {object} comparison result of compareSaveVsFinance()
    */
-  renderResults(breakdown, comparison) {}
+  renderResults(breakdown, comparison) {
+    qs("#installment").textContent = formatBRL(breakdown.installment);
+    qs("#financed-amount").textContent = formatBRL(breakdown.financedAmount);
+    qs("#total-paid").textContent = formatBRL(breakdown.totalPaid);
+    qs("#total-interest").textContent = formatBRL(breakdown.totalInterest);
+    qs("#final-price").textContent = formatBRL(breakdown.finalPrice);
+
+    const pricePercent = (breakdown.price / breakdown.finalPrice) * 100;
+    qs("#bar-price").style.width = `${pricePercent}%`;
+    qs("#bar-total").style.width = "100%";
+
+    let text = `Saving ${formatBRL(comparison.monthlySaving)} a month, you could pay cash in ${comparison.monthsToSave} months and keep ${formatBRL(comparison.interestAvoided)} in interest.`;
+    if (comparison.verdict === "finance") {
+      text += " Saving takes longer than the loan, so financing gets you the car sooner.";
+    }
+    qs("#comparison").textContent = text;
+
+    this.results.classList.add("visible");
+  }
 }
