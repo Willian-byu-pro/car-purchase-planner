@@ -38,5 +38,18 @@ export default class BankView {
    * @param {Array<object>} rates result of BcbService.getVehicleRates()
    * @param {(rate: string) => void} onUseRate callback run when the user clicks "Use"
    */
-  render(rates, onUseRate) {}
+    render(rates, onUseRate) {
+    this.list.innerHTML = "";
+    rates.forEach((rate) => {
+      const clone = this.template.content.cloneNode(true);
+      const item = clone.querySelector("li");
+      clone.querySelector(".bank-name").textContent = rate.bank;
+      clone.querySelector(".bank-monthly").textContent = `${rate.monthlyRate.toFixed(2)}% / month`;
+      clone.querySelector(".bank-yearly").textContent = `${rate.yearlyRate.toFixed(2)}% / year`;
+      item.dataset.rate = rate.monthlyRate;
+      item.dataset.position = rate.position;
+      clone.querySelector(".use-rate").addEventListener("click", () => onUseRate(item.dataset.rate));
+      this.list.appendChild(clone);
+    });
+  }
 }
