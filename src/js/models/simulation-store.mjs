@@ -3,16 +3,10 @@ export default class SimulationStore {
     this.key = "cpp-simulations";
   }
 
-  /**
-   
-   * @returns {Array<object>}
-   */
-  getAll() {
-    return [];
-  }
+  
 
   /**
-  
+   * Saves a simulation to local storage.
    * @param {object} simulation
    */
   

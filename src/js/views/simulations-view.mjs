@@ -1,4 +1,4 @@
-import { qs } from "../utils/helpers.mjs";
+import { qs, formatBRL } from "../utils/helpers.mjs";
 
 export default class SimulationsView {
   constructor() {
